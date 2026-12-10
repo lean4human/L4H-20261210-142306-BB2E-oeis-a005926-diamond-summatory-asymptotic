@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-142306-BB2E-oeis-a005926-diamond-summatory-asymptotic",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $T_j=j(j+1)/2$ and let $\\psi(X)=\\sum_{j\\ge 0}X^{T_j}$ in the ring $\\mathbb{Z}[[X]]$ of formal power series. For each $k\\ge 0$, let $a(k)$ be the coefficient of $X^k$ in\n$$X^3\\bigl(\\psi(X^8)^3+\\psi(-X^8)^3\\bigr).$$\nThese are the coefficients of the diamond theta series about the midpoint of an edge, indexed as in OEIS A005926. Prove Kotesovec's asymptotic\n$$\\sum_{k=1}^{N} a(k) \\sim \\frac{\\pi}{48}N^{3/2}\\qquad (N\\to\\infty).$$\nEquivalently, the sum divided by $N^{3/2}$ converges to $\\pi/48$ as $N$ tends to infinity through the natural numbers.",
+          "title": "Kotesovec’s summatory conjecture for the diamond theta series (OEIS A005926)",
+          "value": "The conjecture determines the leading term of the cumulative diamond theta coefficients over the full range of natural cutoffs."
+        },
+        "zh": {
+          "statement": "令 $T_j=j(j+1)/2$，在形式幂级数环 $\\mathbb{Z}[[X]]$ 中定义 $\\psi(X)=\\sum_{j\\ge 0}X^{T_j}$。对每个 $k\\ge 0$，令 $a(k)$ 为\n$$X^3\\bigl(\\psi(X^8)^3+\\psi(-X^8)^3\\bigr)$$\n的 $X^k$ 系数。这是以棱的中点为基点的金刚石 θ 级数的系数，下标沿用 OEIS A005926。证明 Kotesovec 提出的渐近式\n$$\\sum_{k=1}^{N} a(k) \\sim \\frac{\\pi}{48}N^{3/2}\\qquad (N\\to\\infty).$$\n等价地，当 $N$ 沿自然数趋于无穷时，该和除以 $N^{3/2}$ 后趋于 $\\pi/48$。",
+          "title": "Kotesovec 关于金刚石 θ 级数系数和的渐近猜想（OEIS A005926）",
+          "value": "该猜想确定了金刚石 θ 级数系数累积和的主项，适用于所有自然数截点组成的极限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Vaclav Kotesovec"
+        ],
+        "locator": "A005926, revision 49 (26 November 2026), FORMULA (%F), last line, “Conjecture: Sum_{k=1..n} a(k) ~ Pi*n^(3/2)/48.” The Morris generating-function line in the same field specifies a(k).",
+        "path": "README.md",
+        "prior_credit": "Kotesovec proposed the summatory asymptotic on 26 November 2026. Morris supplied the generating function in A005926, which credits N. J. A. Sloane as the sequence author and cites his 1987 diamond theta-series paper. The fixed TrureTuring theorem proves the limit for the original coefficients and inclusive sum through every natural cutoff.",
+        "revision": "be4d9f8365b9466554b0a9c8f31d92827e306a88",
+        "sha256": "3c8adf0bd7e816d9fcf364f165ba7a788eb4d89506cc7ded54250cb5058b55c5"
+      },
+      "state": "preparing",
+      "target_digest": "ee9dd16196dfd607ea1f01eb30c1e8acbbc054cf16041a709bf098d632f9935f"
+    }
+  }
 }
