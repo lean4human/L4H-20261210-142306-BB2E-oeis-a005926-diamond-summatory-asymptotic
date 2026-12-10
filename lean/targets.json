@@ -24,6 +24,30 @@
           "value": "该猜想确定了金刚石 θ 级数系数累积和的主项，适用于所有自然数截点组成的极限。"
         }
       },
+      "review": {
+        "boundary_cases": "At N = 0 the closed interval is empty and this cutoff is outside the eventually positive tail. At degree zero ψ has coefficient one. The theta series begins with coefficient two at degree three.",
+        "correspondence": {
+          "conclusion": "The real sum over Finset.Icc 1 N divided by N to the real power 3/2 tends to π/48, the leading constant in the source asymptotic.",
+          "correspondence": "The closed interval retains the original endpoints. Since N is eventually positive and π/48 is nonzero, the normalized limit is equivalent to the asymptotic.",
+          "definitions": "Natural triangular degrees form ψ in PowerSeries ℤ. Rescale then expand substitutes ±X⁸. Taking the degree-k coefficient of the shifted sum of cubes yields a(k).",
+          "hypotheses": "The indices are natural, coefficients are integers and the limit is real. All natural cutoffs are allowed and the target needs no analytic convergence assumption for the formal series.",
+          "reviewer": "site-review-juMS1ZLx2q8m4XZiyTInyBuGf5sbic4ppXeEPCkgedk",
+          "scope": "The statement covers the sole conjecture in revision 49 for every natural cutoff. The archived A217513 growth reindexes the same cumulative sequence.",
+          "source_statement": "The final FORMULA line of OEIS A005926 revision 49 gives Kotesovec’s conjecture. Morris’s generating function is at local HTML lines 172–175, and NAME and OFFSET identify the sequence."
+        },
+        "dependencies": "The frozen target uses the Mathlib formal-series, finite-interval and real-limit definitions. The proof candidate separately cites the pinned TrureTuring theorem.",
+        "domains": "The indices j, k and N are natural. The formal coefficient ring is ℤ, and the normalized expression and limit take values in ℝ.",
+        "evidence": {
+          "audit_sha256": "c16b4d6a32d77b4371dcf28d7d8871d88d2b3d6be09f2a07a7e3d966305c85a4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b8fe376e11379f58d79d3d21c39e738dacaf7d3f362b6d3ba1fe5e19e572bf1f"
+        },
+        "nonvacuity": "The cutoffs are unbounded with eventually positive real denominator. The numerator comes from a nonzero source series.",
+        "preparer": "site-publication-be4d9f8365b9466554b0a9c8f31d92827e306a88",
+        "reviewer": "site-review-juMS1ZLx2q8m4XZiyTInyBuGf5sbic4ppXeEPCkgedk",
+        "source_sha256": "3c8adf0bd7e816d9fcf364f165ba7a788eb4d89506cc7ded54250cb5058b55c5",
+        "target_digest": "ee9dd16196dfd607ea1f01eb30c1e8acbbc054cf16041a709bf098d632f9935f"
+      },
       "source": {
         "authors": [
           "Vaclav Kotesovec"
@@ -34,7 +58,7 @@
         "revision": "be4d9f8365b9466554b0a9c8f31d92827e306a88",
         "sha256": "3c8adf0bd7e816d9fcf364f165ba7a788eb4d89506cc7ded54250cb5058b55c5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ee9dd16196dfd607ea1f01eb30c1e8acbbc054cf16041a709bf098d632f9935f"
     }
   }
