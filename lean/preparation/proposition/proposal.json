@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T_j=j(j+1)/2$ and let $\\psi(X)=\\sum_{j\\ge 0}X^{T_j}$",
+      "id": "triangular-indices",
+      "lean_fragment": "def a005926Triangular (j : ℕ) : ℕ := j * (j + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\psi(X)=\\sum_{j\\ge 0}X^{T_j}$ in the ring $\\mathbb{Z}[[X]]$ of formal power series.",
+      "id": "integer-psi-series",
+      "lean_fragment": "noncomputable def a005926Psi : PowerSeries ℤ := by\n  classical\n  exact PowerSeries.mk fun n => if ∃ j, a005926Triangular j = n then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $k\\ge 0$, let $a(k)$ be the coefficient of $X^k$ in\n$$X^3\\bigl(\\psi(X^8)^3+\\psi(-X^8)^3\\bigr).$$",
+      "id": "signed-series-and-literal-coefficient",
+      "lean_fragment": "noncomputable def a005926Substitute (a : ℤ) (f : PowerSeries ℤ) : PowerSeries ℤ :=\n  PowerSeries.expand 8 (by decide) (PowerSeries.rescale a f)\n\nnoncomputable def a005926ThetaSeries : PowerSeries ℤ :=\n  X ^ 3 * (a005926Substitute 1 a005926Psi ^ 3 + a005926Substitute (-1) a005926Psi ^ 3)\n\nnoncomputable def a005926Coefficient (n : ℕ) : ℤ :=\n  PowerSeries.coeff n a005926ThetaSeries",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The indices $j,k,N$ are natural numbers. The sum includes both endpoints $1$ and $N$ and is empty at $N=0$. The normalized limit is taken in $\\mathbb{R}$.",
+      "id": "natural-cutoffs-and-inclusive-sum",
+      "lean_fragment": "Tendsto (fun N : ℕ =>\n    (∑ n ∈ Finset.Icc 1 N, (a005926Coefficient n : ℝ)) / (N : ℝ) ^ (3 / 2 : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sum_{k=1}^{N} a(k) \\sim \\frac{\\pi}{48}N^{3/2}\\qquad (N\\to\\infty).$$\nEquivalently, the sum divided by $N^{3/2}$ converges to $\\pi/48$ as $N$ tends to infinity through the natural numbers.",
+      "id": "positive-asymptotic-and-normalized-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Tendsto (fun N : ℕ =>\n    (∑ n ∈ Finset.Icc 1 N, (a005926Coefficient n : ℝ)) / (N : ℝ) ^ (3 / 2 : ℝ))\n    atTop (𝓝 (Real.pi / 48))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-be4d9f8365b9466554b0a9c8f31d92827e306a88",
+  "reading": {
+    "en": {
+      "contribution": "Formalize the literal coefficients of the integer generating series and the real normalized limit of the inclusive sum through every natural cutoff.",
+      "credit": "Vaclav Kotesovec proposed the asymptotic in OEIS A005926 revision 49. Andrew J. Morris supplied the generating function. N. J. A. Sloane authored the sequence and the cited diamond-theta paper. The later pinned TrureTuring declaration proves the full limit.",
+      "motivation": "The edge-midpoint diamond theta series records the lattice in its native degree indexing. The conjecture specifies the leading growth of its cumulative coefficients.",
+      "statement": "Let $T_j=j(j+1)/2$ and let $\\psi(X)=\\sum_{j\\ge 0}X^{T_j}$ in the ring $\\mathbb{Z}[[X]]$ of formal power series. For each $k\\ge 0$, let $a(k)$ be the coefficient of $X^k$ in\n$$X^3\\bigl(\\psi(X^8)^3+\\psi(-X^8)^3\\bigr).$$\nThese are the coefficients of the diamond theta series about the midpoint of an edge, indexed as in OEIS A005926. Prove Kotesovec's asymptotic\n$$\\sum_{k=1}^{N} a(k) \\sim \\frac{\\pi}{48}N^{3/2}\\qquad (N\\to\\infty).$$\nEquivalently, the sum divided by $N^{3/2}$ converges to $\\pi/48$ as $N$ tends to infinity through the natural numbers.",
+      "title": "Kotesovec’s summatory conjecture for the diamond theta series (OEIS A005926)"
+    },
+    "zh": {
+      "contribution": "形式化整数形式幂级数的原始系数，并刻画沿所有自然数截点的闭区间系数和的归一化实数极限。",
+      "credit": "Vaclav Kotesovec 在 OEIS A005926 第 49 版提出渐近猜想。Andrew J. Morris 给出生成函数。N. J. A. Sloane 是数列作者及所引金刚石 θ 级数论文的作者。后续固定版本中的 TrureTuring 定理证明了整个极限。",
+      "motivation": "以棱的中点为基点的金刚石 θ 级数保留原始次数编号。该猜想确定了系数累积和的首项增长率。",
+      "statement": "令 $T_j=j(j+1)/2$，在形式幂级数环 $\\mathbb{Z}[[X]]$ 中定义 $\\psi(X)=\\sum_{j\\ge 0}X^{T_j}$。对每个 $k\\ge 0$，令 $a(k)$ 为\n$$X^3\\bigl(\\psi(X^8)^3+\\psi(-X^8)^3\\bigr)$$\n的 $X^k$ 系数。这是以棱的中点为基点的金刚石 θ 级数的系数，下标沿用 OEIS A005926。证明 Kotesovec 提出的渐近式\n$$\\sum_{k=1}^{N} a(k) \\sim \\frac{\\pi}{48}N^{3/2}\\qquad (N\\to\\infty).$$\n等价地，当 $N$ 沿自然数趋于无穷时，该和除以 $N^{3/2}$ 后趋于 $\\pi/48$。",
+      "title": "Kotesovec 关于金刚石 θ 级数系数和的渐近猜想（OEIS A005926）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-142306-BB2E-oeis-a005926-diamond-summatory-asymptotic",
+  "review_scope": {
+    "boundary_cases": "At N = 0 the closed interval is empty and this cutoff is outside the eventually positive tail. At degree zero ψ has coefficient one. The theta series begins with coefficient two at degree three.",
+    "correspondence": {
+      "conclusion": "The real sum over Finset.Icc 1 N divided by N to the real power 3/2 tends to π/48, the leading constant in the source asymptotic.",
+      "correspondence": "The closed interval retains the original endpoints. Since N is eventually positive and π/48 is nonzero, the normalized limit is equivalent to the asymptotic.",
+      "definitions": "Natural triangular degrees form ψ in PowerSeries ℤ. Rescale then expand substitutes ±X⁸. Taking the degree-k coefficient of the shifted sum of cubes yields a(k).",
+      "hypotheses": "The indices are natural, coefficients are integers and the limit is real. All natural cutoffs are allowed and the target needs no analytic convergence assumption for the formal series.",
+      "reviewer": "site-review-juMS1ZLx2q8m4XZiyTInyBuGf5sbic4ppXeEPCkgedk",
+      "scope": "The statement covers the sole conjecture in revision 49 for every natural cutoff. The archived A217513 growth reindexes the same cumulative sequence.",
+      "source_statement": "The final FORMULA line of OEIS A005926 revision 49 gives Kotesovec’s conjecture. Morris’s generating function is at local HTML lines 172–175, and NAME and OFFSET identify the sequence."
+    },
+    "dependencies": "The frozen target uses the Mathlib formal-series, finite-interval and real-limit definitions. The proof candidate separately cites the pinned TrureTuring theorem.",
+    "domains": "The indices j, k and N are natural. The formal coefficient ring is ℤ, and the normalized expression and limit take values in ℝ.",
+    "nonvacuity": "The cutoffs are unbounded with eventually positive real denominator. The numerator comes from a nonzero source series.",
+    "preparer": "site-publication-be4d9f8365b9466554b0a9c8f31d92827e306a88",
+    "reviewer": "site-review-juMS1ZLx2q8m4XZiyTInyBuGf5sbic4ppXeEPCkgedk",
+    "source_sha256": "3c8adf0bd7e816d9fcf364f165ba7a788eb4d89506cc7ded54250cb5058b55c5",
+    "target_digest": "ee9dd16196dfd607ea1f01eb30c1e8acbbc054cf16041a709bf098d632f9935f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vaclav Kotesovec"
+    ],
+    "locator": "A005926, revision 49 (26 November 2026), FORMULA (%F), last line, “Conjecture: Sum_{k=1..n} a(k) ~ Pi*n^(3/2)/48.” The Morris generating-function line in the same field specifies a(k).",
+    "path": "README.md",
+    "prior_credit": "Kotesovec proposed the summatory asymptotic on 26 November 2026. Morris supplied the generating function in A005926, which credits N. J. A. Sloane as the sequence author and cites his 1987 diamond theta-series paper. The fixed TrureTuring theorem proves the limit for the original coefficients and inclusive sum through every natural cutoff.",
+    "revision": "be4d9f8365b9466554b0a9c8f31d92827e306a88",
+    "sha256": "3c8adf0bd7e816d9fcf364f165ba7a788eb4d89506cc7ded54250cb5058b55c5"
+  },
+  "source_digest": "3c8adf0bd7e816d9fcf364f165ba7a788eb4d89506cc7ded54250cb5058b55c5",
+  "sources": {
+    "README.md": {
+      "sha256": "3c8adf0bd7e816d9fcf364f165ba7a788eb4d89506cc7ded54250cb5058b55c5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter PowerSeries\nopen scoped BigOperators Topology\n\ndef a005926Triangular (j : ℕ) : ℕ := j * (j + 1) / 2\n\nnoncomputable def a005926Psi : PowerSeries ℤ := by\n  classical\n  exact PowerSeries.mk fun n => if ∃ j, a005926Triangular j = n then 1 else 0\n\nnoncomputable def a005926Substitute (a : ℤ) (f : PowerSeries ℤ) : PowerSeries ℤ :=\n  PowerSeries.expand 8 (by decide) (PowerSeries.rescale a f)\n\nnoncomputable def a005926ThetaSeries : PowerSeries ℤ :=\n  X ^ 3 * (a005926Substitute 1 a005926Psi ^ 3 + a005926Substitute (-1) a005926Psi ^ 3)\n\nnoncomputable def a005926Coefficient (n : ℕ) : ℤ :=\n  PowerSeries.coeff n a005926ThetaSeries\n\ndef wishpool_target_prop : Prop :=\n  Tendsto (fun N : ℕ =>\n    (∑ n ∈ Finset.Icc 1 N, (a005926Coefficient n : ℝ)) / (N : ℝ) ^ (3 / 2 : ℝ))\n    atTop (𝓝 (Real.pi / 48))\n",
+    "state": "preparing",
+    "target_digest": "ee9dd16196dfd607ea1f01eb30c1e8acbbc054cf16041a709bf098d632f9935f"
+  },
+  "target_id": "proposition"
+}

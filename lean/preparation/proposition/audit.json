@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At j = 0 the degree is zero and contributes the constant monomial of ψ.",
+      "clause": "triangular-indices",
+      "conclusion": "The function gives precisely the triangular degrees in the indicator sequence A010054.",
+      "definitions": "The product j(j+1) is even, so the natural quotient gives the ordinary triangular number.",
+      "dependencies": "The definition uses multiplication and division by the natural number 2, which is exact for this product.",
+      "hypotheses": "The only input constraint is membership in the natural numbers, including zero.",
+      "nonvacuity": "The degree increases strictly by j + 1 at each step, beginning with degrees zero and one.",
+      "quantifiers": "The definition applies to each natural index j, beginning at zero.",
+      "scope_and_credit": "The triangular indicator expands Morris’s reference to A010054 in the OEIS FORMULA entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness j = 0 gives constant coefficient one. Degree two has coefficient zero because it is nontriangular.",
+      "clause": "integer-psi-series",
+      "conclusion": "PowerSeries.mk sets the degree-n coefficient to one exactly at triangular degrees and to zero elsewhere.",
+      "definitions": "Strictly increasing triangular degrees contribute at most one monomial per degree, giving the existential indicator in Lean.",
+      "dependencies": "PowerSeries.mk supplies the coefficientwise constructor. Classical decidability supplies the conditional on each degree predicate.",
+      "hypotheses": "The series is formal over the integers and requires no analytic convergence condition on X.",
+      "nonvacuity": "The coefficients of degrees zero and one are both one, so ψ is a nonzero formal series.",
+      "quantifiers": "At each natural degree n, the coefficient tests for a natural j of triangular degree n.",
+      "scope_and_credit": "This is Morris’s ψ, with the triangular-number indicator A010054 written explicitly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The X³ factor forces degrees zero through two to vanish. The two cube constant terms give a(3) = 2.",
+      "clause": "signed-series-and-literal-coefficient",
+      "conclusion": "PowerSeries.coeff selects the literal degree-k coefficient of the signed generating function with the original index.",
+      "definitions": "Rescaling by a then expanding by 8 sends X to aX⁸. The two cubes are summed before the X³ shift.",
+      "dependencies": "Mathlib rescale, expand, powers, multiplication and coeff implement the formal coefficient formula.",
+      "hypotheses": "All coefficients are integers, and the expansion uses the positive integer degree 8.",
+      "nonvacuity": "The series is nonzero at index 3 and has its degree-zero index as in OEIS OFFSET 0,4.",
+      "quantifiers": "The coefficient is defined for every natural degree, including zero and the degrees between nonzero terms.",
+      "scope_and_credit": "Morris supplied the generating function on 22 November 2026. The OEIS AUTHOR field credits Sloane with the sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 0 the interval is empty. At N = 1 it contains just index 1. The zero cutoff lies outside the eventual tail.",
+      "clause": "natural-cutoffs-and-inclusive-sum",
+      "conclusion": "The numerator is the requested partial sum and the quotient is normalized in the real numbers.",
+      "definitions": "Finset.Icc 1 N implements the closed interval, and the integer coefficients are cast to ℝ for summation.",
+      "dependencies": "The finite closed interval fixes the endpoints, the integer-to-real cast fixes the summand type, and the real exponent fixes the power.",
+      "hypotheses": "The cutoff has no residue or positivity restriction. Natural atTop is eventually positive.",
+      "nonvacuity": "Natural atTop is nontrivial and there are arbitrarily large cutoffs with positive denominator.",
+      "quantifiers": "The cutoff ranges over all naturals. The summation index ranges from 1 through N inclusive.",
+      "scope_and_credit": "The interval keeps Kotesovec’s lower endpoint 1 and upper endpoint n, with the limit through every natural cutoff.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ratio at zero is immaterial to the atTop filter. The totalized power and division add no condition there.",
+      "clause": "positive-asymptotic-and-normalized-limit",
+      "conclusion": "The ratio-to-one asymptotic is equivalent to the displayed normalized limit by the constant nonzero factor π/48.",
+      "definitions": "The normalization divides by the real power (N : ℝ)^(3/2) and fixes the real limit π/48.",
+      "dependencies": "The Lean statement uses the natural atTop filter, real neighborhoods, real powers and Real.pi in Mathlib.",
+      "hypotheses": "The comparison function (π/48)N^(3/2) is eventually nonzero because π is positive and N is eventually positive.",
+      "nonvacuity": "Cutoffs are unbounded and the denominator is eventually positive. The real limit is the specified nonzero constant.",
+      "quantifiers": "Tendsto atTop takes N through all natural cutoffs and expresses convergence eventually for each real tolerance.",
+      "scope_and_credit": "Kotesovec posed the full positive asymptotic. The later pinned TrureTuring result proves exactly this normalized limit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b8fe376e11379f58d79d3d21c39e738dacaf7d3f362b6d3ba1fe5e19e572bf1f",
+  "repository": "lean4human/L4H-20261210-142306-BB2E-oeis-a005926-diamond-summatory-asymptotic",
+  "reviewer_operation": "site-review-juMS1ZLx2q8m4XZiyTInyBuGf5sbic4ppXeEPCkgedk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS A005926 record identifies the sequence, zero offset, signed generating function and the sole conjecture in FORMULA. The clauses cover the triangular indicator, formal ring, signed substitutions, literal coefficients, inclusive endpoints, all natural cutoffs, real normalization, positive direction and exact constant. Eventual positivity makes the normalized limit equivalent to the original asymptotic. The A217513 growth located by the archive reindexes the same sum.",
+  "source_digest": "3c8adf0bd7e816d9fcf364f165ba7a788eb4d89506cc7ded54250cb5058b55c5",
+  "target_id": "proposition"
+}
